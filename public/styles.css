@@ -1391,3 +1391,27 @@ button.readall { width: 100%; border: 0; font: inherit; text-align: start; curso
 /* spread pages are real paper, not see-through: the spine shadow sits on top of the paper colour */
 .is-spread .leaf.left { background: linear-gradient(to left, rgb(0 0 0 / .13), transparent 7%), radial-gradient(120% 90% at 60% 40%, var(--paper) 55%, color-mix(in srgb, var(--paper) 90%, #b89a55) 100%); }
 .is-spread .leaf.right { background: linear-gradient(to right, rgb(0 0 0 / .13), transparent 7%), radial-gradient(120% 90% at 40% 40%, var(--paper) 55%, color-mix(in srgb, var(--paper) 90%, #b89a55) 100%); }
+
+/* ---------- prayer guide (coach.js) ---------- */
+.coach-rule { border-inline-start: 4px solid var(--gold); }
+.coach-pr { --cell: 100px; } .chip.coach-one { justify-self: start; min-height: 42px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer; text-align: start; }
+.chip.coach-one[aria-pressed=true] { color: var(--ink); border-color: var(--ornament); box-shadow: inset 0 -2px 0 var(--ornament); }
+.chip.coach-one::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-inline-end: 8px; border-radius: 4px; border: 2px solid var(--line); vertical-align: -2px; } .chip.coach-one[aria-pressed=true]::before { background: var(--ornament); border-color: var(--ornament); }
+.page.coach h2 { font: 600 1.05rem var(--read); margin-bottom: -6px; }
+.coach-plan .btn { margin-top: 6px; }
+.coach-run { display: grid; gap: 12px; justify-items: center; text-align: center; min-height: calc(100dvh - 190px); align-content: start; }
+.coach-top { width: 100%; display: flex; justify-content: space-between; align-items: baseline; } .coach-rk { font-weight: 700; color: var(--ornament); }
+.coach-run > .bar { width: 100%; }
+.coach-fig { width: min(100%, 300px); } .coach-fig .figure-box { margin: 0; } .coach-fig .fig-hint, .coach-fig .fig-pose { display: none; }
+.coach-title { font: 600 1.25rem/1.3 var(--read); }
+.coach-ar { font-size: clamp(1.7rem, 7.2vw, 2.5rem); line-height: 2; color: var(--quran-ink); text-wrap: balance; max-width: 22em; }
+.coach-tr { font-size: 1.05rem; max-width: 30em; } .coach-mean { color: var(--muted); max-width: 32em; line-height: 1.55; } .coach-mean.dv { line-height: 1.9; }
+.coach-note { font: 500 1.1rem/1.5 var(--read); max-width: 26em; }
+.coach-phase { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border-radius: 99px; font-weight: 700; background: color-mix(in srgb, var(--line) 55%, transparent); }
+.coach-phase.listen { background: color-mix(in srgb, var(--lagoon) 16%, transparent); color: var(--lagoon); }
+.coach-phase.say { background: color-mix(in srgb, var(--gold) 24%, transparent); color: #7E5407; } [data-theme=dark] .coach-phase.say { color: #FFE38A; }
+.coach-phase .num { font-size: 1.2rem; }
+.coach-ctl { display: grid; grid-template-columns: 52px minmax(0, 200px) 52px; gap: 12px; align-items: center; } .coach-ctl .act { width: 52px; height: 52px; font-size: 1.6rem; } [dir=rtl] .coach-ctl .act { transform: scaleX(-1); }
+.coach-pause { min-height: 52px; }
+.coach-stop { border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; padding: 8px; }
+@media (min-width: 1000px) { .page.tool.coach { max-width: 860px; } .coach-fig { width: 340px; } }

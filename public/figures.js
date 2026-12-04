@@ -80,7 +80,7 @@ const WUDU3D = {
 Object.assign(POSE_NAME, { wHandsA: ['Washing the hands', 'ދެއަތް ދޮވުން'], wHandsB: ['Washing the hands', 'ދެއަތް ދޮވުން'], wMouth: ['Rinsing the mouth', 'އަނގަ ދޮވުން'], wNose: ['Rinsing the nose', 'ނޭފަތް ދޮވުން'], wFace: ['Washing the face', 'މޫނު ދޮވުން'],
   wArmR: ['Right arm, up to the elbow', 'ކަނާތު އަތް، އުޅަނބޮށްޓާ ހަމައަށް'], wArmL: ['Left arm, up to the elbow', 'ވާތު އަތް، އުޅަނބޮށްޓާ ހަމައަށް'], wHeadF: ['Wiping the head', 'ބޮލުގައި ފެން ފުހުން'], wHeadB: ['Wiping the head', 'ބޮލުގައި ފެން ފުހުން'],
   wEars: ['Wiping the ears', 'ކަންފަތުގައި ފެން ފުހުން'], wFoot: ['Washing the feet, up to the ankles', 'ފައި ދޮވުން، ތަނބިކަށްޓާ ހަމައަށް'], wDua: ['Dua after wudu', 'ވުޟޫއަށްފަހު ދުޢާ'] });
-export function PrayerFigure({ seq, plain, fallback }) {
+export function PrayerFigure({ seq, plain, fallback, once }) { // once: move through the positions a single time and stay in the last one
   const last = seq[seq.length - 1];
   const [pts, setPts0] = useState(P[last] || P.stand);
   const setPts = (v) => { if (v && v.length) setPts0(v); };
@@ -103,7 +103,10 @@ export function PrayerFigure({ seq, plain, fallback }) {
     const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
     const tick = (now) => {
       if (start === null) start = now;
-      let t = (now - start) % total, i = 0;
+      if (once && now - start >= moves[0].ms * (seq.length - 1) + 1) { const e = now - start; if (fig.current) { try { fig.current.draw([last], 0, Math.sin(((e % 3400) / 3400) * Math.PI)); } catch {} } else if (P[last]) setPts(P[last]); if (shown !== last) { shown = last; setCur(last); } if (on) raf = requestAnimationFrame(tick); return; }
+      let t = once ? (now - start) + HOLD : (now - start) % total, i = 0;
+      if (once) { i = 0; while (i < seq.length - 2 && t >= HOLD + moves[i].ms) { t -= moves[i].ms; i++; } }
+      else
       while (t >= HOLD + moves[i].ms) { t -= HOLD + moves[i].ms; i++; }
       const m = moves[i], name = m.keys[0], next = m.keys[m.keys.length - 1], held = t < HOLD, u = held ? 0 : smooth((t - HOLD) / m.ms);
       if (fig.current) { try { fig.current.draw(held ? [name] : m.keys, u, held ? Math.sin((t / HOLD) * Math.PI) : 0); } catch {} } // a gentle breath while a position is held

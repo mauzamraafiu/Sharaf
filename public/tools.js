@@ -5,6 +5,7 @@ import { html, useState, useEffect, useRef } from './vendor/preact-htm.js';
 import { getSettings, setSettings, onSettings, isDv, mvNow, todayKey, timesFor, fmtTime, fmtSpan, hijriParts, getJSON, api, ayahUrl } from './lib.js';
 import { QUIZ } from './quiz.js';
 import { CalendarPage, SituationsPage, MyDuaPage, CharityPage, InheritPage, BabyNamesPage, CoursePage, ReviewPage } from './life.js';
+import { CoachPage } from './coach.js';
 import { ProgressPage, GamesPage, ParentWeek } from './play.js';
 import { NamesPage, SeerahPage, TasbihPage, HajjPage, JanazahPage, PathPage, SavedPage } from './more.js';
 
@@ -22,6 +23,7 @@ const money = (n) => n.toLocaleString('en', { maximumFractionDigits: 2 });
 export const TOOL_GROUPS = [
   ['Every day', 'ކޮންމެ ދުވަހަކު', [
     ['progress', 'My reading', 'އަހަރެންގެ ކިޔެވުން', 'A daily goal, your streak and the last 12 weeks.', 'ދުވަހުގެ ލަނޑުދަނޑި، ވިދިވިދިގެން ކިޔެވި ދުވަސް.', 'quran'],
+    ['coach', 'Prayer guide', 'ނަމާދުގެ ގައިޑު', 'Learn a prayer by doing it: the app says each line, you repeat it.', 'ނަމާދު ކުރަމުން ދަސްކުރޭ: އެޕުން ކިޔައިދޭ ކޮންމެ ބަޔެއް ތިބާ ތަކުރާރުކުރޭ.', 'prayer'],
     ['sit', 'A dua for now', 'މި ވަގުތަށް ދުޢާއެއް', 'Worried, ill, travelling: the right duas for it.', 'ހާސްކަން، ބަލި، ދަތުރު: އެކަމަކަށް ކުރާ ދުޢާ.', 'duas'],
     ['mydua', 'My dua list', 'އަހަރެންގެ ދުޢާ ލިސްޓު', 'Your own duas and the people you pray for.', 'އަމިއްލަ ދުޢާތަކާއި ދުޢާކޮށްދޭ މީހުން.', 'mark'],
     ['tasbih', 'Tasbih', 'ތަސްބީޙަ', 'Count your dhikr with a tap and a click.', 'ފިއްތާލައިގެން ޛިކުރު ގުނާ.', 'count'],
@@ -71,6 +73,7 @@ export function ToolsPage({ name, sub, boot }) {
   if (P) return html`<div class="page tool"><${Back} /><${P} /></div>`;
   const Q = { names: NamesPage, seerah: SeerahPage, tasbih: TasbihPage, hajj: HajjPage, janazah: JanazahPage, path: PathPage, saved: SavedPage }[name];
   if (Q) return html`<${Q} />`;
+  if (name === 'coach') return html`<${CoachPage} />`;
   if (name === 'progress') return html`<${ProgressPage} />`;
   if (name === 'calendar') return html`<${CalendarPage} boot=${boot} />`;
   if (name === 'sit') return html`<${SituationsPage} boot=${boot} />`;
