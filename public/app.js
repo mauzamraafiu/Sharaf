@@ -744,7 +744,7 @@ function PrayerPage({ boot }) {
   return html`<div class="page wide">
     <h1>${t('prayer')}</h1>
     <div class="home-grid"><div class="col"><${PrayerCard} track /></div>
-      <div class="col"><section class="group"><h2>${t('guides')}</h2><div class="cardgrid rows one"><${Card} href="#/t/coach" icon="prayer" title=${isDv() ? 'ނަމާދުގެ ގައިޑު' : 'Prayer guide'} sub=${isDv() ? 'އެޕުން ކިޔައިދޭ ބައި ތިބާ ތަކުރާރުކޮށް ނަމާދު ދަސްކުރޭ' : 'The app says each line, you repeat it'} /><${Card} href="#/qibla" icon="compass" title=${t('qibla')} sub=${t('qiblaSub')} /><${SectionCards} boot=${boot} sections=${boot.sections.filter((x) => x.area === 'prayer')} /></div></section></div></div>
+      <div class="col"><section class="group"><h2>${t('guides')}</h2><div class="cardgrid rows one"><${Card} href="#/qibla" icon="compass" title=${t('qibla')} sub=${t('qiblaSub')} /><${SectionCards} boot=${boot} sections=${boot.sections.filter((x) => x.area === 'prayer')} /></div></section></div></div>
     <section class="group"><h2>${t('g_worship')}</h2><div class="cardgrid rows"><${SectionCards} boot=${boot} sections=${boot.sections.filter((x) => x.area === 'hajj' || x.id === 'pillars')} /></div></section>
   </div>`;
 }
