@@ -16,10 +16,10 @@ const PRAYERS = [['fajr', 'Fajr', 'ފަތިސް', 2, 0, true], ['dhuhr', 'Dhuhr'
 const DEFAULT_POOL = [103, 108, 112, 110, 109, 113, 114, 107, 106, 105, 111, 102, 101, 100, 99, 97, 95, 94, 93];
 const MEAN = {
   takbir: ['Allah is the Greatest.', 'ﷲ އީ އެންމެ ބޮޑު ރަސްކަލާނގެއެވެ.'],
-  ruku: ['Glory be to my Lord, the Magnificent, and praise is His. (three times)', 'ބޮޑުވެގެންވާ އަޅުގަނޑުގެ ވެރިރަސްކަލާނގެ ހުސްޠާހިރުވަންތައެވެ. އަދި ޙަމްދު އެކަލާނގެއަށެވެ. (ތިން ފަހަރު)'],
-  itidal: ['Allah hears the one who praises Him. Our Lord, to You belongs all praise.', 'ޙަމްދުކުރާ މީހާގެ ޙަމްދު ﷲ އައްސަވައެވެ. އަޅުގަނޑުމެންގެ ވެރިރަސްކަލާކޯ، ޙަމްދު ޙައްޤުވެގެންވަނީ އިބަރަސްކަލާނގެއަށެވެ.'],
-  sujud: ['Glory be to my Lord, the Most High, and praise is His. (three times)', 'އެންމެ މަތިވެރި އަޅުގަނޑުގެ ވެރިރަސްކަލާނގެ ހުސްޠާހިރުވަންތައެވެ. އަދި ޙަމްދު އެކަލާނގެއަށެވެ. (ތިން ފަހަރު)'],
-  sit: ['My Lord, forgive me, have mercy on me, mend me, raise me, provide for me, guide me and give me health.', 'އަޅުގަނޑުގެ ވެރިރަސްކަލާކޯ، އަޅުގަނޑަށް ފާފަ ފުއްސަވައި، ރަޙްމަތްލައްވައި، އަޅުގަނޑުގެ ޙާލު ރަނގަޅުކުރައްވައި، ދަރަޖަ މަތިކުރައްވައި، ރިޒުޤު ދެއްވައި، ހިދާޔަތް ދައްކަވައި، ޢާފިޔަތު ދެއްވާނދޭވެ.'],
+  ruku: ['Glory be to my Lord, the Magnificent. (three times)', 'ބޮޑުވެގެންވާ އަޅުގަނޑުގެ ވެރިރަސްކަލާނގެ ހުސްޠާހިރުވަންތައެވެ. (ތިން ފަހަރު)'],
+  itidal: ['Allah hears the one who praises Him. Our Lord, and to You belongs all praise.', 'ޙަމްދުކުރާ މީހާގެ ޙަމްދު ﷲ އައްސަވައެވެ. އަޅުގަނޑުމެންގެ ވެރިރަސްކަލާކޯ، ޙަމްދު ޙައްޤުވެގެންވަނީ އިބަރަސްކަލާނގެއަށެވެ.'],
+  sujud: ['Glory be to my Lord, the Most High. (three times)', 'އެންމެ މަތިވެރި އަޅުގަނޑުގެ ވެރިރަސްކަލާނގެ ހުސްޠާހިރުވަންތައެވެ. (ތިން ފަހަރު)'],
+  sit: ['My Lord, forgive me. My Lord, forgive me.', 'އަޅުގަނޑުގެ ވެރިރަސްކަލާކޯ، އަޅުގަނޑަށް ފާފަ ފުއްސަވާނދޭވެ. (ދެ ފަހަރު)'],
   tashahhud: ['The tashahhud: greetings to Allah, peace on the Prophet ﷺ and on the righteous, and the two testimonies.', 'އައްތަޙިއްޔާތު: ﷲ އަށް ތަޙިއްޔާތް، ނަބިއްޔާ ﷺ އަށާއި ޞާލިޙުންނަށް ސަލާމް، އަދި ދެ ޝަހާދަތް.'],
   salawat: ['Blessings on the Prophet ﷺ and his family, as on Ibrahim and his family.', 'އިބްރާހީމްގެފާނާއި އެކަލޭގެފާނުގެ އާލުންނަށް ފަދައިން، ނަބިއްޔާ ﷺ އަށާއި އާލުންނަށް ޞަލަވާތް.'],
   shortSalawat: ['O Allah, send blessings on Muhammad.', 'ޔާ ﷲ! މުޙައްމަދުގެފާނަށް ޞަލަވާތް ލައްވާނދޭވެ.'],
@@ -27,6 +27,19 @@ const MEAN = {
   salam: ['Peace be on you, and the mercy of Allah.', 'ތިޔަބައިމީހުންގެ މައްޗަށް ސަލާމާއި ﷲ ގެ ރަޙްމަތް ހުށްޓެވެ.'],
   qunut: ['The qunut: asking Allah for guidance, wellbeing and blessing.', 'ޤުނޫތު: ހިދާޔަތާއި، ޢާފިޔަތާއި، ބަރަކާތް އެދި ދަންނަވާ ދުޢާ.'],
   opening: ['The opening dua (sunnah).', 'ފެށުމުގެ ދުޢާ (ސުންނަތް).'],
+};
+// The words as the recording says them, so what is heard and what is read are the same.
+// The fuller wording of each stays on its own page under "How to pray".
+const A = '/audio/dua/';
+const HEARD = {
+  'salah-03-opening-dua': { url: A + 'salah-03-opening-dua.mp3', cut: [[' مُسْلِمًا', ''], [' musliman', '']] },
+  'salah-06-ruku': { url: A + 'salah-06-ruku.mp3', ar: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', tr: 'Subhana rabbiyal-\'azim' },
+  'salah-07-itidal': { url: A + 'salah-07-itidal.mp3', ar: 'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ', tr: 'Sami\'allahu liman hamidah. Rabbana wa lakal-hamd.' },
+  'salah-08-sujud': { url: A + 'salah-08-sujud.mp3', ar: 'سُبْحَانَ رَبِّيَ الْأَعْلَى', tr: 'Subhana rabbiyal-a\'la' },
+  'salah-09-sitting': { url: A + 'salah-09-sitting.mp3', ar: 'رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي', tr: 'Rabbighfir li, rabbighfir li' },
+  'salah-12-salawat': { url: A + 'salah-12-salawat.mp3', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ', tr: 'Allahumma salli \'ala Muhammadin wa \'ala ali Muhammad, kama sallayta \'ala Ibrahima wa \'ala ali Ibrahim, innaka hamidum-majid. Allahumma barik \'ala Muhammadin wa \'ala ali Muhammad, kama barakta \'ala Ibrahima wa \'ala ali Ibrahim, innaka hamidum-majid.' },
+  'salah-13-dua-before-salam': { url: A + 'salah-13-dua-before-salam.mp3', ar: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ', tr: 'Allahumma inni a\'udhu bika min \'adhabil-qabr, wa min \'adhabi jahannam, wa min fitnatil-mahya wal-mamat, wa min sharri fitnatil-masihid-dajjal.' },
+  'salah-14-salam': { url: A + 'salah-14-salam.mp3' },
 };
 const TITLES = {
   takbir: ['The opening takbir', 'ތަކްބީރަތުލްއިޙްރާމް'], opening: ['The opening dua', 'ފެށުމުގެ ދުޢާ'], fatiha: ['Al-Fatihah', 'ފާތިޙާ ސޫރަތް'], surah: ['A surah', 'ސޫރަތެއް'], ruku: ['Bow (ruku)', 'ރުކޫޢު'], itidal: ['Stand up straight', 'ސީދާ ކޮޅަށް ތެދުވުން'],
@@ -53,7 +66,11 @@ export async function buildPrayer(o) {
 async function buildOnce({ prayer, minutes, short, qunut, pace, repeat, voice, pool }) {
   const P = PRAYERS.find((p) => p[0] === prayer), rakahs = short && P[3] === 4 ? 2 : P[3];
   const items = Object.fromEntries((await getJSON('/api/sections/salah-steps')).items.map((i) => [i.id, i]));
-  const it = (id, key, secs, url, kind = 'word') => ({ ar: items[id].arabic, tr: items[id].translit, mean: L(...MEAN[key]), secs, url, kind });
+  const it = (id, key, secs, url, kind = 'word') => {
+    const h = HEARD[id] || {}; let ar = h.ar || items[id].arabic, tr = h.tr || items[id].translit;
+    for (const [a, b] of h.cut || []) { ar = ar.replace(a, b); tr = tr.replace(a, b); }
+    return { ar, tr, mean: L(...MEAN[key]), secs, url: url || h.url, kind };
+  };
   const takbir = () => ({ ...it('salah-02-takbir', 'takbir', 3, '/audio/dua/salah-02-takbir.mp3', 'takbir') });
   const fatiha = await loadSurah(1);
   const said = (secs) => secs * (repeat && voice !== 'chime' ? 2.15 : 1) * pace; // heard once, then said back
@@ -69,19 +86,19 @@ async function buildOnce({ prayer, minutes, short, qunut, pace, repeat, voice, p
   for (let r = 1; r <= rakahs; r++) {
     if (r === 1) {
       add(r, 'takbir', 'raise', [takbir()], L('Stand facing the qiblah. Intend the prayer in your heart, raise your hands and say:', 'ޤިބުލައަށް ކުރިމަތިލައި ކޮޅަށް ހުރެ، ހިތުން ނިޔަތްގަނެ، ދެއަތް އުފުލައި ކިޔާށެވެ:'));
-      if (minutes >= 15 && voice !== 'chime') add(r, 'opening', 'fold', [it('salah-03-opening-dua', 'opening', 24)]);
+      if (minutes >= 15 && voice !== 'chime') add(r, 'opening', 'fold', [it('salah-03-opening-dua', 'opening', 23, '', 'dua')]);
     }
     add(r, 'fatiha', 'fold', fatiha.parts, r === 1 && !P[5] ? L('In this prayer the recitation is said quietly.', 'މި ނަމާދުގައި ކިޔެވުން ކިޔަނީ ސިއްރުންނެވެ.') : '');
     if (r <= 2) { const su = r === 1 ? best.a : best.b; steps.push({ r, key: 'surah', title: `${L('Surah', 'ސޫރަތް')} ${su.name}`, pose: 'fold', parts: su.parts, surah: su.n }); }
     add(r, 'ruku', 'bow', [takbir(), it('salah-06-ruku', 'ruku', 9)]);
-    add(r, 'itidal', 'stand', [it('salah-07-itidal', 'itidal', 5)]);
+    add(r, 'itidal', 'stand', [it('salah-07-itidal', 'itidal', 7)]);
     if (prayer === 'fajr' && qunut && r === 2) { const q = (await getJSON('/api/sections/duas-after-salah')).items.find((i) => i.id === 'dua-qunut'); if (q) add(r, 'qunut', 'dua', [{ ar: q.arabic, tr: q.translit, mean: L(...MEAN.qunut), secs: 40, url: '/audio/dua/dua-qunut.mp3', kind: 'dua' }]); }
     add(r, 'sujud', 'sujud', [takbir(), it('salah-08-sujud', 'sujud', 9)]);
-    add(r, 'sit', 'sit', [takbir(), it('salah-09-sitting', 'sit', 6)]);
+    add(r, 'sit', 'sit', [takbir(), it('salah-09-sitting', 'sit', 5)]);
     add(r, 'sujud2', 'sujud', [takbir(), it('salah-08-sujud', 'sujud', 9)]);
     if (r === rakahs) {
-      const parts = [takbir(), it('salah-11-tashahhud', 'tashahhud', 34), it('salah-12-salawat', 'salawat', 26, '/audio/dua/janazah-4-salawat.mp3', 'dua')];
-      if (minutes >= 10) parts.push(it('salah-13-dua-before-salam', 'before', 16));
+      const parts = [takbir(), it('salah-11-tashahhud', 'tashahhud', 34), it('salah-12-salawat', 'salawat', 28, '', 'dua')];
+      if (minutes >= 10) parts.push(it('salah-13-dua-before-salam', 'before', 17, '', 'dua'));
       add(r, 'tash2', 'point', parts);
       add(r, 'salam', 'salamR', [{ ...it('salah-14-salam', 'salam', 4), pose: 'salamR', hint: L('Turn your head to the right', 'ކަނާތަށް އެނބުރި') }, { ...it('salah-14-salam', 'salam', 4), pose: 'salamL', hint: L('Turn your head to the left', 'ވާތަށް އެނބުރި') }]);
     } else if (r === 2) {
